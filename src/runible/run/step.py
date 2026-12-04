@@ -2,6 +2,7 @@ class Step:
     def __init__(
         self,
         name: str,
+        run: str,
         env: dict | None = None,
         vars: dict | None = None,
         tags: list | str | None = None,
@@ -12,6 +13,7 @@ class Step:
         **kwargs,
     ):
         self.name = name
+        self.run = run
         self.vars = vars or {}
         self.env = env or {}
         self.tags = tags or []
