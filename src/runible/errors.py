@@ -1,7 +1,7 @@
 import click
 import jsonschema
 
-from .step import Step
+from .run.step import Step
 
 
 class RunibleError(click.UsageError):

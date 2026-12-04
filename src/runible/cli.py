@@ -5,7 +5,7 @@ import click
 from .graph import Graph
 
 # from .engine import Graph, Step, Workflow
-from .plan import Plan
+from .run.plan import Plan
 
 
 @click.group(name="runible", context_settings={"auto_envvar_prefix": "RUNIBLE"})

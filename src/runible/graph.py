@@ -5,7 +5,7 @@ from .errors import (
     RunibleMissingPlanError,
     RunibleUnknownDependencyError,
 )
-from .plan import Plan
+from .run.plan import Plan
 
 
 class Graph(nx.DiGraph):

@@ -1,9 +1,9 @@
 from pathlib import Path
 
-from .config import PlanConfig
-from .errors import RunibleMissingStepsError
 from .step import Step
-from .utilities import as_list
+from ..config import PlanConfig
+from ..errors import RunibleMissingStepsError
+from ..utilities import as_list
 
 
 class Plan:
