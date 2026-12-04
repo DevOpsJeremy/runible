@@ -16,8 +16,7 @@ class Graph(nx.DiGraph):
 
     @classmethod
     def from_file(cls, file):
-        graph = cls(Plan.from_file(file))
-        return graph
+        return cls(Plan.from_file(file))
 
     def build(self):
         if self.plan is None:
