@@ -10,6 +10,7 @@ from .utilities import as_list
 
 class BaseConfig(dict):
     _SCHEMAS = files("runible.schemas")
+    _SCHEMA = None
 
     def __init__(self, data: dict):
         self.validate(data)
@@ -18,10 +19,10 @@ class BaseConfig(dict):
         super().__init__(data)
 
     def validate(self, data: dict) -> bool:
-        if getattr(self, "_SCHEMA_FILE", None) is None:
+        if self._SCHEMA is None:
             return True
 
-        schema_file = self._SCHEMAS.joinpath(self._SCHEMA_FILE)
+        schema_file = self._SCHEMAS.joinpath(self._SCHEMA)
         with schema_file.open("r") as f:
             schema = json.load(f)
 
@@ -53,6 +54,8 @@ class StepConfig(BaseConfig):
 
 
 class PlanConfig(BaseConfig):
+    _SCHEMA = "plan.schema.json"
+
     def __init__(self, file):
         data = self.load(file)
         super().__init__(data)
