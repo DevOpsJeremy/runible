@@ -34,8 +34,7 @@ steps:
     when:
       - step1 is failed
   step4:
-    after:
-      - step2
+    after: step2
     run: playbooks/playbook4.yml
 
 interface: log

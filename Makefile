@@ -22,9 +22,10 @@ build: pre-build
 	$(HEADER)
 	python -m build
 
+PIP_INSTALL_ARGS ?=
 install:
 	$(HEADER)
-	pip install .
+	pip install . $(PIP_INSTALL_ARGS)
 
 PYTHON_PYTEST_VERSION ?= 9.1.1
 install-pytest:

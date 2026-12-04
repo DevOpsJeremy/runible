@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-import shlex
-
 import click
 
-from .engine import Graph, Step, Workflow
+# from .engine import Graph, Step, Workflow
+from .plan import Plan
 
 
 @click.group(name="runible", context_settings={"auto_envvar_prefix": "RUNIBLE"})
@@ -25,5 +24,7 @@ def run(file):
     parameter.
     """
     ctx = click.get_current_context()
-    Graph.from_file(file)
+
+    Plan.from_file(file)
+    # Graph.from_file(file)
     # Workflow(Graph.from_file(file)).run(fn=Step.invoke, cmdline=shlex.join(ctx.args))
