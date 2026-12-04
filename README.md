@@ -33,7 +33,11 @@ steps:
 
 Use the `after` keyword to define any steps that need to run first. In the example above, the `setup_local` step starts first and runs the `playbooks/setup.yml` playbook. The ` configure_environment` step waits until `setup_local` is finished. The `teardown` step runs last.
 
-<pre>&#9472;&#9679;&nbsp;setup_local&nbsp;&#9472;&#9679;&nbsp;configure_environment&nbsp;&#9472;&#9679;&nbsp;teardown</pre>
+```mermaid
+flowchart LR
+  setup_local--> configure_environment
+  configure_environment--> teardown
+```
 
 ### Run it
 
@@ -62,31 +66,11 @@ steps:
 
 The `test` and `staging` steps run in parallel, while `cleanup` waits until both steps complete before running the `cleanup_environment.yml` playbook.
 
-```text
- ╭● test ───╮
-─┤          ├─● cleanup
- ╰● staging ╯
-```
-
-```text
-test ___
-        \__> cleanup
-staging /
-```
-
-<pre>&nbsp;&#9581;&#9679;&nbsp;test&nbsp;&#9472;&#9472;&#9472;&#9582;<br/>&#9472;&#9508;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9679;&nbsp;cleanup<br/>&nbsp;&#9584;&#9679;&nbsp;staging&nbsp;&#9583;</pre>
-
 ```mermaid
 flowchart LR
-    test --> cleanup
-    staging --> cleanup
+  test--> cleanup
+  staging--> cleanup
 ```
-
-```mermaid
-flowchart LR
-  test & staging--> cleanup
-```
-
 
 See more examples [here](./examples).
 
