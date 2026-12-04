@@ -82,6 +82,11 @@ flowchart LR
     staging --> cleanup
 ```
 
+```mermaid
+flowchart LR
+  test & staging--> cleanup
+```
+
 
 See more examples [here](./examples).
 
