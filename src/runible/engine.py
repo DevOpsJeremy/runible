@@ -270,7 +270,7 @@ class Plan:
                 "Make sure the plugin is installed so entry points are registered."
             )
 
-        interface_plugin = interface_plugins[0]
+        interface_plugin = next(iter(interface_plugins))
 
         if len(interface_plugins) > 1:
             preferred_plugins = [
@@ -279,7 +279,7 @@ class Plan:
                 if getattr(i, "dist", None) is not None and i.dist.name == __package__
             ]
             if preferred_plugins:
-                interface_plugin = preferred_plugins[0]
+                interface_plugin = next(iter(preferred_plugins))
             else:
                 raise click.UsageError(
                     f"Multiple {self.entry_group} plugins named '{name}' were found; please uninstall the extra plugin(s)"
