@@ -2,6 +2,7 @@ from pathlib import Path
 
 from .config import PlanConfig
 
+
 class Plan:
     def __init__(
         self,
@@ -21,4 +22,3 @@ class Plan:
     def from_file(cls, file):
         config = PlanConfig(file)
         return cls(**config)
-

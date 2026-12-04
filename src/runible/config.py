@@ -4,27 +4,39 @@ from importlib.resources import files
 import jsonschema
 import yaml
 
-from .utilities import as_list
 from .errors import RunibleConfigValidationError
+from .utilities import as_list
 
-SCHEMA_DIR = files("runible.schemas")
-SCHEMA_FILE = SCHEMA_DIR.joinpath("plan.schema.json")
-with SCHEMA_FILE.open("r") as f:
-    SCHEMA = json.load(f)
 
 class BaseConfig(dict):
+    _SCHEMAS = files("runible.schemas")
+
     def __init__(self, data: dict):
-        if not self.validate(data):
-            raise
+        self.validate(data)
         data = self.clean(data)
 
         super().__init__(data)
 
     def validate(self, data: dict) -> bool:
-        return True
+        if getattr(self, "_SCHEMA_FILE", None) is None:
+            return True
+
+        schema_file = self._SCHEMAS.joinpath(self._SCHEMA_FILE)
+        with schema_file.open("r") as f:
+            schema = json.load(f)
+
+        try:
+            jsonschema.validate(instance=data, schema=schema)
+            return True
+
+        except jsonschema.exceptions.ValidationError as e:
+            raise RunibleConfigValidationError(e) from e
+
+        return False
 
     def clean(self, data: dict) -> dict:
         return data
+
 
 class StepConfig(BaseConfig):
     def clean(self, data: dict) -> dict:
@@ -48,16 +60,6 @@ class PlanConfig(BaseConfig):
     def load(self, file):
         return yaml.safe_load(file)
 
-    def validate(self, data: dict) -> bool:
-        try:
-            jsonschema.validate(instance=data, schema=SCHEMA)
-            return True
-
-        except jsonschema.exceptions.ValidationError as e:
-            raise RunibleConfigValidationError(e) from e
-
-        return False
-
     def clean(self, data: dict) -> dict:
         plan_data = data.copy()
 
@@ -65,4 +67,3 @@ class PlanConfig(BaseConfig):
             plan_data["steps"][step_name] = StepConfig(step)
 
         return plan_data
-

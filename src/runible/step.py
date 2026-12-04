@@ -1,5 +1,7 @@
-class Step:
+from .plan import Plan
 
+
+class Step:
     def __init__(
         self,
         name: str,
@@ -15,4 +17,3 @@ class Step:
         **kwargs,
     ):
         pass
-
