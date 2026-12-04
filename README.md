@@ -70,6 +70,11 @@ The `test` and `staging` steps run in parallel, while `cleanup` waits until both
 
 <pre>&nbsp;&#9581;&#9679;&nbsp;test&nbsp;&#9472;&#9472;&#9472;&#9582;<br/>&#9472;&#9508;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9679;&nbsp;cleanup<br/>&nbsp;&#9584;&#9679;&nbsp;staging&nbsp;&#9583;</pre>
 
+```mermaid
+flowchart LR
+  test & staging--> cleanup
+```
+
 
 See more examples [here](./examples).
 
