@@ -1,24 +1,13 @@
 # runible
 
-Runible is a simple command-line Ansible workflow orchestrator. It allows you define playbooks to run in sequence or in parallel in a [directed acyclic graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)-style workflow.
-
-Documentation can be found [here](https://DevOpsJeremy.com/runible).
+Runible is a simple command-line based Ansible workflow orchestrator. Define playbooks to run in a [directed acyclic graph (DAG)](https://en.wikipedia.org/wiki/Directed_acyclic_graph)-style workflow and run it right from your terminal.
 
 ## Installation
 
-### PyPi
+Install from [PyPi](https://pypi.org/project/runible/):
 
 ```bash
 pip install runible
-```
-
-### Source
-
-```bash
-git clone https://github.com/DevOpsJeremy/runible
-pip install ./runible
-
-# Or: pip install git+https://github.com/DevOpsJeremy/runible
 ```
 
 ## Usage
@@ -50,7 +39,7 @@ Use the `after` keyword to define any steps that need to run first. In the examp
 
 ### Run it
 
-Once you have the **Plan** created, run it with:
+Once you have the Plan, run it with:
 
 ```bash
 runible run deploy_infra.yml
@@ -82,3 +71,7 @@ The `test` and `staging` steps run in parallel, while `cleanup` waits until both
 ```
 
 See more examples [here](./examples).
+
+## Documentation
+
+Documentation can be found [here](https://DevOpsJeremy.com/runible).
