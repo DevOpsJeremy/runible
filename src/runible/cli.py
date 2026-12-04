@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import click
 
+from .graph import Graph
+
 # from .engine import Graph, Step, Workflow
 from .plan import Plan
 
@@ -25,6 +27,7 @@ def run(file):
     """
     ctx = click.get_current_context()
 
-    Plan.from_file(file)
+    plan = Plan.from_file(file)
+    print(Graph(plan))
     # Graph.from_file(file)
     # Workflow(Graph.from_file(file)).run(fn=Step.invoke, cmdline=shlex.join(ctx.args))

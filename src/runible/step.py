@@ -1,12 +1,7 @@
-from .plan import Plan
-
-
 class Step:
     def __init__(
         self,
         name: str,
-        run: str,
-        plan: Plan,
         env: dict | None = None,
         vars: dict | None = None,
         tags: list | str | None = None,
@@ -16,4 +11,16 @@ class Step:
         *args,
         **kwargs,
     ):
-        pass
+        self.name = name
+        self.vars = vars or {}
+        self.env = env or {}
+        self.tags = tags or []
+        self.skip_tags = skip_tags or []
+        self.after = after or []
+        self.when = when or []
+
+    def __str__(self):
+        return f"<Step {self.name}>"
+
+    def __repr__(self):
+        return str(self)
