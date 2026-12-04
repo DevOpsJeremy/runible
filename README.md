@@ -23,8 +23,11 @@ pip install ./runible
 
 ## Usage
 
-A **Run** is defined in YAML with a sequence of **Steps**. For each step, specify a playbook to run:
+### Create a plan
 
+A **Plan** is defined in YAML with a sequence of **Steps**. For each step, specify a playbook to run:
+
+`deploy_infra.yml`
 ```yaml
 steps:
   setup_local:
@@ -39,7 +42,17 @@ steps:
     after: configure_environment
 ```
 
-Use the `after` keyword to define any steps that need to run first. In the example above, the `setup_local` job starts first and runs the `playbooks/setup.yml` playbook. The ` configure_environment` job waits until `setup_local` is finished. Finally, `teardown` runs once `configure_environment` completes.
+Use the `after` keyword to define any steps that need to run first. In the example above, the `setup_local` step starts first and runs the `playbooks/setup.yml` playbook. The ` configure_environment` step waits until `setup_local` is finished. The `teardown` step runs last.
+
+### Run it
+
+Once you have the **Plan** created, run it with:
+
+```bash
+runible run deploy_infra.yml
+```
+
+### Running in parallel
 
 Playbooks can also run in parallel:
 
@@ -56,6 +69,13 @@ steps:
       - staging
 ```
 
-The `test` and `staging` jobs run in parallel, while `cleanup` waits until both jobs complete before running the `cleanup_environment.yml` playbook.
+The `test` and `staging` steps run in parallel, while `cleanup` waits until both steps complete before running the `cleanup_environment.yml` playbook.
 
 See more examples [here](./examples).
+
+
+
+`prepare` ╭─◎ `routers`
+◎───────┤
+        ╰─◎────────◎ `desktops`
+          `servers`
