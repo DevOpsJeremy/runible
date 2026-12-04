@@ -44,6 +44,10 @@ steps:
 
 Use the `after` keyword to define any steps that need to run first. In the example above, the `setup_local` step starts first and runs the `playbooks/setup.yml` playbook. The ` configure_environment` step waits until `setup_local` is finished. The `teardown` step runs last.
 
+```text
+─● setup_local ─● configure_environment ─● teardown
+```
+
 ### Run it
 
 Once you have the **Plan** created, run it with:
@@ -71,11 +75,10 @@ steps:
 
 The `test` and `staging` steps run in parallel, while `cleanup` waits until both steps complete before running the `cleanup_environment.yml` playbook.
 
+```text
+ ╭● test ───╮
+─┤          ├─● cleanup
+ ╰● staging ╯
+```
+
 See more examples [here](./examples).
-
-
-
-`prepare` ╭─◎ `routers`
-◎───────┤
-        ╰─◎────────◎ `desktops`
-          `servers`
