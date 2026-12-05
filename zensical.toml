@@ -12,11 +12,11 @@ Copyright &copy; 2026 Jeremy Watkins
 #   { "Markdown in 5min" = "markdown.md" },
 # ]
 
-extra_css = ["stylesheets/extra.css"]
-extra_javascript = ["javascripts/extra.js"]
+extra_css = ["assets/stylesheets/extra.css"]
+extra_javascript = ["assets/javascripts/extra.js"]
 
 [project.theme]
-custom_dir = "overrides"
+custom_dir = "docs/assets/overrides"
 #favicon = "images/favicon.png"
 language = "en"
 features = [

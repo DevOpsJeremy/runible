@@ -72,8 +72,9 @@ DOCS_PACKAGES ?= zensical==$(PYTHON_ZENSICAL_VERSION) mkdocstrings-python==$(PYT
 docs-install: install
 	pip install $(DOCS_PACKAGES)
 
+DOCS_GENERATE_SCRIPT ?= docs/assets/scripts/gen_ref_pages.py
 docs-generate:
-	python docs/scripts/gen_ref_pages.py
+	python $(DOCS_GENERATE_SCRIPT)
 
 pre-docs: docs-install docs-generate
 
