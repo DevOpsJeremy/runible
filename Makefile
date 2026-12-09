@@ -66,12 +66,17 @@ all: clean install test lint
 run: install
 	$(CMD) run $(RUNIBLE_RUN_FILE)
 
+NPM_MARKDOWN_LINT_FORMATTER_VERSION ?= 0.0.10
+install-markdown-lint-formatter:
+	$(HEADER)
+	npm install -g markdownlint-cli2-formatter-pretty@$(NPM_MARKDOWN_LINT_FORMATTER_VERSION)
+
 NPM_MARKDOWN_LINT_VERSION ?= 0.24.2
 install-markdown-lint:
 	$(HEADER)
 	npm install -g markdownlint-cli2@$(NPM_MARKDOWN_LINT_VERSION)
 
-pre-docs-lint: install-markdown-lint
+pre-docs-lint: install-markdown-lint install-markdown-lint-formatter
 
 MARKDOWN_LINT_GLOB ?= '**/*.md'
 docs-lint: pre-docs-lint
