@@ -26,4 +26,3 @@ Or, install from the git repository directly:
 ```bash
 pip install git+https://github.com/DevOpsJeremy/runible.git
 ```
-

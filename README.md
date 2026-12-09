@@ -17,6 +17,7 @@ pip install runible
 A **Plan** is defined in YAML with a sequence of **Steps**. For each step, specify a playbook to run:
 
 `deploy_infra.yml`
+
 ```yaml
 steps:
   setup_local:
@@ -31,7 +32,7 @@ steps:
     after: configure_environment
 ```
 
-Use the `after` keyword to define any steps that need to run first. In the example above, the `setup_local` step starts first and runs the `playbooks/setup.yml` playbook. The ` configure_environment` step waits until `setup_local` is finished. The `teardown` step runs last.
+Use the `after` keyword to define any steps that need to run first. In the example above, the `setup_local` step starts first and runs the `playbooks/setup.yml` playbook. The `configure_environment` step waits until `setup_local` is finished. The `teardown` step runs last.
 
 ```mermaid
 flowchart LR
