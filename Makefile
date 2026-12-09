@@ -66,14 +66,32 @@ all: clean install test lint
 run: install
 	$(CMD) run $(RUNIBLE_RUN_FILE)
 
+NPM_MARKDOWN_LINT_FORMATTER_VERSION ?= 0.0.10
+install-markdown-lint-formatter:
+	$(HEADER)
+	npm install -g markdownlint-cli2-formatter-pretty@$(NPM_MARKDOWN_LINT_FORMATTER_VERSION)
+
+NPM_MARKDOWN_LINT_VERSION ?= 0.24.2
+install-markdown-lint:
+	$(HEADER)
+	npm install -g markdownlint-cli2@$(NPM_MARKDOWN_LINT_VERSION)
+
+pre-docs-lint: install-markdown-lint install-markdown-lint-formatter
+
+MARKDOWN_LINT_GLOB ?= '**/*.md'
+docs-lint: pre-docs-lint
+	$(HEADER)
+	markdownlint-cli2 $(MARKDOWN_LINT_GLOB)
+
 PYTHON_ZENSICAL_VERSION ?= 0.0.57
 PYTHON_MKDOCSTRINGS_VERSION ?= 2.0.7
 DOCS_PACKAGES ?= zensical==$(PYTHON_ZENSICAL_VERSION) mkdocstrings-python==$(PYTHON_MKDOCSTRINGS_VERSION)
 docs-install: install
 	pip install $(DOCS_PACKAGES)
 
+DOCS_GENERATE_SCRIPT ?= docs/assets/scripts/gen_ref_pages.py
 docs-generate:
-	python docs/scripts/gen_ref_pages.py
+	python $(DOCS_GENERATE_SCRIPT)
 
 pre-docs: docs-install docs-generate
 

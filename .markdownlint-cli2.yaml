@@ -1,0 +1,13 @@
+config:
+  line-length: false
+  descriptive-link-text: false
+
+overrides:
+  - filter:
+      - "docs/assets/includes/**.md"
+    config:
+      first-line-heading: false
+
+outputFormatters:
+  - [markdownlint-cli2-formatter-pretty]
+
