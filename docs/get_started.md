@@ -1,8 +1,10 @@
 ---
-title: Installation
+title: Get started
 ---
 
-## PyPi
+## Installation
+
+### PyPi
 
 Install from [PyPi](https://pypi.org/project/runible/):
 
@@ -10,7 +12,7 @@ Install from [PyPi](https://pypi.org/project/runible/):
 pip install runible
 ```
 
-## Source
+### Source
 
 Clone the repository, then install from source:
 

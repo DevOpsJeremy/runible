@@ -7,10 +7,16 @@ copyright = """
 Copyright &copy; 2026 Jeremy Watkins
 """
 
-# nav = [
-#   { "Get started" = "index.md" },
-#   { "Markdown in 5min" = "markdown.md" },
-# ]
+nav = [
+  "index.md",
+  { "Get started" = [
+    "get_started.md",
+  ] },
+  { "Usage" = [
+    "usage.md",
+    "command_line.md"
+  ] }
+]
 
 extra_css = ["assets/stylesheets/extra.css"]
 extra_javascript = ["assets/javascripts/extra.js"]
@@ -45,7 +51,7 @@ features = [
     "navigation.tracking",
     "search.highlight",
     "toc.follow",
-    "toc.integrate",
+    #"toc.integrate",
 ]
 
 #logo = "assets/logo.png"
@@ -101,6 +107,10 @@ pygments_lang_class = true
 [project.markdown_extensions.pymdownx.magiclink]
 [project.markdown_extensions.pymdownx.mark]
 [project.markdown_extensions.pymdownx.smartsymbols]
+[project.markdown_extensions.pymdownx.snippets]
+base_path = "docs/assets/includes/"
+check_paths = true
+dedent_subsections = true
 [project.markdown_extensions.pymdownx.superfences]
 custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }

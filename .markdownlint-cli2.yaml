@@ -1,0 +1,6 @@
+overrides:
+  - filter:
+      - "docs/assets/includes/**.md"
+    config:
+      first-line-heading: false
+
