@@ -2,4 +2,4 @@
 title: Command line
 ---
 
---8<-- "command-line.md"
+--8<-- "cmd/command-line.md"
