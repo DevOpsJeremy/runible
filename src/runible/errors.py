@@ -1,7 +1,12 @@
+from __future__ import annotations
+from typing import TYPE_CHECKING
+
+
 import click
 import jsonschema
 
-from .run.step import Step
+if TYPE_CHECKING:
+    from .run.step import Step
 
 
 class RunibleError(click.UsageError):
