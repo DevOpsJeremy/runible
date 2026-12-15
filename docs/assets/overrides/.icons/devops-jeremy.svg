@@ -1,89 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
-   width="532"
-   height="324"
-   viewBox="0 0 532 324"
-   role="img"
-   aria-labelledby="title desc"
-   version="1.1"
-   id="svg11"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:cc="http://creativecommons.org/ns#"
-   xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <defs
-     id="defs6">
-    <linearGradient
-       id="markGradient"
-       x1="0"
-       y1="0"
-       x2="1"
-       y2="0.85000002">
-      <stop
-         offset="0"
-         stop-color="#00D9C8"
-         id="stop1" />
-      <stop
-         offset="0.52"
-         stop-color="#087FF5"
-         id="stop2" />
-      <stop
-         offset="1"
-         stop-color="#762BFA"
-         id="stop3" />
+<svg viewBox="0 0 532 324" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="markGradient" x1="0" y1="0" x2="1" y2="0.85">
+      <stop offset="0" stop-color="#00D9C8" />
+      <stop offset="0.52" stop-color="#087FF5" />
+      <stop offset="1" stop-color="#762BFA" />
     </linearGradient>
-    <linearGradient
-       id="nameGradient"
-       x1="0"
-       y1="0"
-       x2="1"
-       y2="0">
-      <stop
-         offset="0"
-         stop-color="#00D9C8"
-         id="stop4" />
-      <stop
-         offset="0.55"
-         stop-color="#1685F5"
-         id="stop5" />
-      <stop
-         offset="1"
-         stop-color="#762BFA"
-         id="stop6" />
-    </linearGradient>
-    <linearGradient
-       xlink:href="#markGradient"
-       id="linearGradient11"
-       x1="418.46045"
-       y1="385.01129"
-       x2="698.70679"
-       y2="623.2207"
-       gradientTransform="scale(1.3095622,0.76361395)"
-       gradientUnits="userSpaceOnUse" />
-    <linearGradient
-       xlink:href="#markGradient"
-       id="linearGradient12"
-       x1="1058.1796"
-       y1="150.23537"
-       x2="1322.7245"
-       y2="375.09854"
-       gradientTransform="scale(0.81649658,1.2247449)"
-       gradientUnits="userSpaceOnUse" />
   </defs>
-  <g
-     transform="translate(-548,-184)"
-     id="g10">
-    <path
-       fill="url(#markGradient)"
-       d="m 548,294 h 241 c 78,0 126,47 126,107 0,60 -48,107 -126,107 H 588 l 54,-64 h 144 c 36,0 58,-17 58,-43 0,-26 -22,-43 -58,-43 H 615 c -21,0 -38,-15 -49,-32 z"
-       id="path9"
-       style="fill:url(#linearGradient11)" />
-    <path
-       fill="url(#markGradient)"
-       d="m 1000,236 80,-52 v 223 c 0,59 -42,101 -102,101 H 864 l 96,-64 c 25,-4 40,-19 40,-43 z"
-       id="path10"
-       style="fill:url(#linearGradient12)" />
-  </g>
+  <!-- Motion cuts -->
+  <!-- Custom D: open counter and forward-cut terminals -->
+  <path fill="url(#markGradient)" d="m 0,110 h 241 c 78,0 126,47 126,107 0,60 -48,107 -126,107 H 40 l 54,-64 h 144 c 36,0 58,-17 58,-43 0,-26 -22,-43 -58,-43 H 67 c -21,0 -38,-15 -49,-32 z" />
+  <!-- Custom J: angular top stem and sweeping lower hook -->
+  <path fill="url(#markGradient)" d="m 452,52 80,-52 v 223 c 0,59 -42,101 -102,101 H 316 l 96,-64 c 25,-4 40,-19 40,-43 z" />
 </svg>
