@@ -79,14 +79,15 @@ link = "https://DevOpsJeremy.com"
 icon = "fontawesome/brands/github"
 link = "https://github.com/DevOpsJeremy/runible"
 
-[project.plugins.mkdocstrings.handlers.python]
-inventories = ["https://docs.python.org/3/objects.inv"]
-paths = ["src"]
+# [project.plugins.mkdocstrings.handlers.python]
+# inventories = ["https://docs.python.org/3/objects.inv"]
+# paths = ["src"]
 
-[project.plugins.mkdocstrings.handlers.python.options]
-docstring_style = "google"
-inherited_members = true
-show_source = false
+
+# [project.plugins.mkdocstrings.handlers.python.options]
+# docstring_style = "google"
+# inherited_members = true
+# show_source = false
 
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
