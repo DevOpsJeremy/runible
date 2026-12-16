@@ -95,13 +95,13 @@ docs-generate-ref:
 	python $(DOCS_GENERATE_REF_SCRIPT)
 
 DOCS_GENERATE_CLI_SCRIPT ?= docs/assets/scripts/gen_cli_pages.sh
-SNIPPETS_DIR ?= docs/assets/includes
-SUB_DIR ?= cmd
-CMD_DOC_PAGE ?= command-line.md
+export SNIPPETS_DIR ?= docs/assets/includes
+export SUB_DIR ?= cmd
+export CMD_DOC_PAGE ?= command-line.md
 CMD_LIST ?= runible 'runible run'
 docs-generate-cli:
 	$(HEADER)
-	bash $(DOCS_GENERATE_CLI_SCRIPT) $(SNIPPETS_DIR) $(SUB_DIR) $(CMD_DOC_PAGE) $(CMD_LIST)
+	bash $(DOCS_GENERATE_CLI_SCRIPT) $(CMD_LIST)
 
 docs-generate: docs-generate-ref docs-generate-cli
 
