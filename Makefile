@@ -89,14 +89,27 @@ DOCS_PACKAGES ?= zensical==$(PYTHON_ZENSICAL_VERSION) mkdocstrings-python==$(PYT
 docs-install: install
 	pip install $(DOCS_PACKAGES)
 
-DOCS_GENERATE_SCRIPT ?= docs/assets/scripts/gen_ref_pages.py
-docs-generate:
-	python $(DOCS_GENERATE_SCRIPT)
+DOCS_GENERATE_REF_SCRIPT ?= docs/assets/scripts/gen_ref_pages.py
+docs-generate-ref:
+	$(HEADER)
+	python $(DOCS_GENERATE_REF_SCRIPT)
+
+DOCS_GENERATE_CLI_SCRIPT ?= docs/assets/scripts/gen_cli_pages.sh
+export SNIPPETS_DIR ?= docs/assets/includes
+export SUB_DIR ?= cmd
+export CMD_DOC_PAGE ?= command-line.md
+CMD_LIST ?= runible 'runible run'
+docs-generate-cli:
+	$(HEADER)
+	bash $(DOCS_GENERATE_CLI_SCRIPT) $(CMD_LIST)
+
+docs-generate: docs-generate-ref docs-generate-cli
 
 pre-docs: docs-install docs-generate
 
 DOCS_ARGS ?= --clean
 docs: pre-docs
+	$(HEADER)
 	zensical build $(DOCS_ARGS)
 
 LINT_TRASH_FILES ?= .ruff_cache
