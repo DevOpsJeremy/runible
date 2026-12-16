@@ -55,7 +55,7 @@ if [[ -z "$1" ]]; then
 	exit 1
 fi
 
-set -e
+set -euo pipefail
 
 CMD_DOC_PATH=$SNIPPETS_DIR/$SUB_DIR/$CMD_DOC_PAGE
 echo "--- Cmd doc: $CMD_DOC_PATH"
