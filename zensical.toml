@@ -16,7 +16,7 @@ nav = [
     "usage.md",
     "command_line.md"
   ] },
-  { "Contributing" = "contributing/" }
+  { "Contributing" = "contributing/index.md" }
 ]
 
 extra_css = ["assets/stylesheets/extra.css"]
