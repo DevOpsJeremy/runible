@@ -80,7 +80,7 @@ Handlers subscribe to specific event types and implement reactions to those even
 Initial handler responsibilities for Runible include:
 
 | Handler | Trigger | Responsibility |
-|---|---|---|
+| --- | --- | --- |
 | Task start handler | `TaskStart` | Validate/claim the task execution and submit it to the executor. |
 | Task success handler | `TaskSuccess` | Record successful completion and evaluate downstream task dependencies. |
 | Task failure handler | `TaskFailure` | Record failure and apply the configured failure policy. |
@@ -158,7 +158,7 @@ Use explicit, typed event definitions rather than relying on arbitrary event-nam
 Events should share a common envelope containing fields such as:
 
 | Field | Purpose |
-|---|---|
+| --- | --- |
 | `event_id` | Unique identifier for the event. |
 | `event_type` | Event type discriminator. |
 | `execution_id` | The task graph execution to which the event belongs. |
@@ -170,26 +170,26 @@ Where events can be produced by one task for another task, distinguish the **ori
 
 ### Initial event categories for Runible
 
-**Execution lifecycle events**
+#### Execution lifecycle events
 
 - `ExecutionStarted`
 - `ExecutionCompleted`
 - `ExecutionFailed`
 - `ExecutionCancelRequested`
 
-**Task lifecycle events**
+#### Task lifecycle events
 
 - `TaskStart`
 - `TaskSuccess`
 - `TaskFailure`
 
-**Task runtime events**
+#### Task runtime events
 
 - `TaskProgress`
 - `TaskLog`
 - `TaskCallback`
 
-**Orchestration events**
+#### Orchestration events
 
 - `TaskScheduleRequested`
 - `TaskRetryRequested`
