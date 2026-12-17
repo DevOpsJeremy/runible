@@ -16,7 +16,16 @@ nav = [
     "usage.md",
     "command_line.md"
   ] },
-  { "Contributing" = "contributing/index.md" }
+  { "Contributing" = [
+    "contributing/index.md",
+    { "Design" = [
+      "contributing/design/index.md",
+      { "Architectural decision records" = [
+        "contributing/design/adr/index.md",
+        "contributing/design/adr/*",
+      ] },
+    ] },
+  ] },
 ]
 
 extra_css = ["assets/stylesheets/extra.css"]
