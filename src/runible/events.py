@@ -1,31 +1,29 @@
 from collections import defaultdict
 from collections.abc import Callable
 from concurrent.futures import CancelledError, ThreadPoolExecutor
-from typing import Any
-
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
+
 
 @dataclass(frozen=True)
-class Event:
-    pass
-
-class NodeStarted(Event):
+class NodeStarted:
     node_id: str
     timestamp: datetime
 
 
-class NodeCompleted(Event):
+@dataclass(frozen=True)
+class NodeCompleted:
     node_id: str
     result: dict
     timestamp: datetime
 
 
-class NodeFailed(Event):
+@dataclass(frozen=True)
+class NodeFailed:
     node_id: str
     error: Exception
     timestamp: datetime
-
 
 
 class EventBus:
@@ -40,7 +38,6 @@ class EventBus:
         def process_handler_finish(future):
             exception = future.exception()
             if exception and exception is not CancelledError:
-                # TODO: Handle exceptions
                 raise exception
 
         event_type = type(event)
@@ -51,20 +48,3 @@ class EventBus:
 
     def close(self):
         self._executor.shutdown(wait=True)
-
-import time
-
-
-def log_node_started(event: NodeStarted):
-    print(f"Node {event.node_id} started")
-
-
-bus = EventBus()
-print(bus)
-
-bus.subscribe(NodeStarted, log_node_started)
-print(bus._subscribers)
-evt = NodeStarted(node_id=123, timestamp="abc")
-bus.publish(evt)
-time.sleep(1)
-print(bus._futures[NodeStarted])
