@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 import click
+from .events.bus import EventBus
+from .engine import Workflow
 
 
 @click.group(name="runible", context_settings={"auto_envvar_prefix": "RUNIBLE"})
 def runible():
     pass
 
+def find_next_node(graph, node):
+    for successor in graph.successors(node):
+        print(successor)
 
 @runible.command(
     name="run",
@@ -21,3 +26,5 @@ def run(file):
     parameter.
     """
     ctx = click.get_current_context()
+    with EventBus() as bus:
+        workflow = Workflow(bus)

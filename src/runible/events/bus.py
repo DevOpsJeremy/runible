@@ -5,9 +5,16 @@ from typing import Any
 
 
 class EventBus:
-    def __init__(self, max_workers: int = 4):
+    def __init__(self, max_workers: int = 100):
         self._subscribers = defaultdict(list)
         self._executor = ThreadPoolExecutor(max_workers=max_workers)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, esc_value, traceback):
+        self.close()
+        return False
 
     def subscribe(self, event_type: type, handler: Callable):
         self._subscribers[event_type].append(handler)
