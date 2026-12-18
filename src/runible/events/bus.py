@@ -14,8 +14,10 @@ class EventBus:
 
     def publish(self, event: Any):
         def process_handler_finish(future):
-            exception = future.exception()
-            if exception and exception is not CancelledError:
+            if future.cancelled():
+                return
+
+            if future.exception():
                 raise exception
 
         event_type = type(event)
