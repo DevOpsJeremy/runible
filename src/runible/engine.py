@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
-
 import networkx as nx
 
 from .errors import (
@@ -39,5 +37,3 @@ class Graph(nx.DiGraph):
 
         if not nx.is_directed_acyclic_graph(self):
             raise RunibleCyclicalDependencyError
-
-

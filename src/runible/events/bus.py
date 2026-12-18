@@ -1,6 +1,6 @@
 from collections import defaultdict
 from collections.abc import Callable
-from concurrent.futures import CancelledError, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 
@@ -17,7 +17,8 @@ class EventBus:
             if future.cancelled():
                 return
 
-            if future.exception():
+            exception = future.exception()
+            if exception:
                 raise exception
 
         event_type = type(event)
