@@ -32,5 +32,6 @@
     "twemoji",
     "inlinehilite",
     "pygments"
-  ]
+  ],
+  "dictionaries": ["python"],
 }
