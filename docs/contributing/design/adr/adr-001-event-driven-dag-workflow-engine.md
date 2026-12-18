@@ -1,4 +1,6 @@
-# ADR-001: Event-Driven DAG Workflow Execution Engine for Runible
+---
+title: ADR-001: Event-Driven DAG Workflow Execution Engine for Runible
+---
 
 - **Status:** Proposed
 - **Date:** 2026-12-16
