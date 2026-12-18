@@ -4,7 +4,7 @@ import shlex
 
 import click
 
-from .engine import Graph, Step, Workflow
+from .engine import Graph, Workflow
 
 
 @click.group(name="runible", context_settings={"auto_envvar_prefix": "RUNIBLE"})
