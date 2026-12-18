@@ -25,4 +25,3 @@ def run(file):
     parameter.
     """
     ctx = click.get_current_context()
-    Workflow(Graph.from_file(file)).run(cmdline=shlex.join(ctx.args))
