@@ -3,6 +3,30 @@ from collections.abc import Callable
 from concurrent.futures import CancelledError, ThreadPoolExecutor
 from typing import Any
 
+from dataclasses import dataclass
+from datetime import datetime
+
+@dataclass(frozen=True)
+class Event:
+    pass
+
+class NodeStarted(Event):
+    node_id: str
+    timestamp: datetime
+
+
+class NodeCompleted(Event):
+    node_id: str
+    result: dict
+    timestamp: datetime
+
+
+class NodeFailed(Event):
+    node_id: str
+    error: Exception
+    timestamp: datetime
+
+
 
 class EventBus:
     def __init__(self, max_workers: int = 4):
@@ -27,31 +51,6 @@ class EventBus:
 
     def close(self):
         self._executor.shutdown(wait=True)
-
-
-from dataclasses import dataclass
-from datetime import datetime
-
-
-@dataclass(frozen=True)
-class NodeStarted:
-    node_id: str
-    timestamp: datetime
-
-
-@dataclass(frozen=True)
-class NodeCompleted:
-    node_id: str
-    result: dict
-    timestamp: datetime
-
-
-@dataclass(frozen=True)
-class NodeFailed:
-    node_id: str
-    error: Exception
-    timestamp: datetime
-
 
 import time
 
