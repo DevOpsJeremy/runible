@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from ..run.step import Step
 
 @dataclass(frozen=True)
 class WorkflowStartEvent:
@@ -7,4 +6,20 @@ class WorkflowStartEvent:
 
 @dataclass(frozen=True)
 class WorkflowFinishEvent:
+    pass
+
+@dataclass(frozen=True)
+class RunStartEvent:
+    pass
+
+@dataclass(frozen=True)
+class RunFinishEvent:
+    pass
+
+@dataclass(frozen=True)
+class InterfaceStartEvent:
+    pass
+
+@dataclass(frozen=True)
+class InterfaceFinishEvent:
     pass
