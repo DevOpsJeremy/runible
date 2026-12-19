@@ -57,21 +57,21 @@ class WorkflowActivity:
         self.handler()
         self.bus.publish(self.end_event)
 
+WORKFLOW_SEQUENCE: list[WorkflowActivity] = [
+    # Example:
+    # {
+    #   "handler": node_handler,
+    #   "start_event": NodeStartEvent,
+    #   "end_event": NodeEndEvent,
+    #   "trigger": OptionalTriggerEvent,
+    # }
+]
+
 class Workflow:
     start_event: BaseEvent = WorkflowStartEvent
 
     def __init__(self, bus: EventBus):
         self.bus = bus
-
-        self._HANDLERS = [
-            # Example:
-            # {
-            #   "handler": node_handler,
-            #   "start_event": NodeStartEvent,
-            #   "end_event": NodeEndEvent,
-            #   "trigger": OptionalTriggerEvent,
-            # }
-        ]
 
     def register_handler(self, event_sequence: WorkflowActivity):
         trigger = self.start_event
@@ -81,7 +81,7 @@ class Workflow:
         self.bus.subscribe(trigger, event_sequence.handler)
 
     def register_handlers(self):
-        for handler in self._HANDLERS:
+        for handler in WORKFLOW_SEQUENCE:
             event_sequence = WorkflowActivity(
                 self.bus,
                 **handler
