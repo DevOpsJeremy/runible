@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import networkx as nx
+from importlib.metadata import entry_points
 
 from .errors import (
     RunibleCyclicalDependencyError,
