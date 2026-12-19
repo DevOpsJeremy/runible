@@ -6,27 +6,30 @@ site_url = "https://DevOpsJeremy.github.io/runible"
 copyright = """
 Copyright &copy; 2026 Jeremy Watkins
 """
+exclude_docs = """
+/assets/includes/cmd/command-line.md
+"""
 
-nav = [
-  "index.md",
-  { "Get started" = [
-    "get_started.md",
-  ] },
-  { "Usage" = [
-    "usage.md",
-    "command_line.md"
-  ] },
-  { "Contributing" = [
-    "contributing/index.md",
-    { "Design" = [
-      "contributing/design/index.md",
-      { "Architectural decision records" = [
-        "contributing/design/adr/index.md",
-        "contributing/design/adr/*",
-      ] },
-    ] },
-  ] },
-]
+#nav = [
+#  "index.md",
+#  { "Get started" = [
+#    "get_started.md",
+#  ] },
+#  { "Usage" = [
+#    "usage.md",
+#    "command_line.md"
+#  ] },
+#  { "Contributing" = [
+#    "contributing/index.md",
+#    { "Design" = [
+#      "contributing/design/index.md",
+#      { "Architectural decision records" = [
+#        "contributing/design/adr/index.md",
+#        "contributing/design/adr/*",
+#      ] },
+#    ] },
+#  ] },
+#]
 
 extra_css = ["assets/stylesheets/extra.css"]
 extra_javascript = ["assets/javascripts/extra.js"]
