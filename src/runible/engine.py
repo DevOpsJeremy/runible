@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import networkx as nx
 from importlib.metadata import entry_points
+from dataclasses import dataclass
 
 from .errors import (
     RunibleCyclicalDependencyError,
@@ -10,8 +11,9 @@ from .errors import (
 )
 from .run.plan import Plan
 from .events.bus import EventBus
-from .events.events import WorkflowStartEvent, WorkflowFinishEvent
+from .events.events import BaseEvent, WorkflowStartEvent
 from .interface import ENTRY_GROUP, Interface
+from collections.abc import Callable
 
 
 class Graph(nx.DiGraph):
@@ -42,54 +44,49 @@ class Graph(nx.DiGraph):
         if not nx.is_directed_acyclic_graph(self):
             raise RunibleCyclicalDependencyError
 
+@dataclass(frozen=True)
+class WorkflowEventSequence:
+    bus: EventBus
+    handler: Callable
+    start_event: BaseEvent
+    end_event: BaseEvent
+    trigger: Event | None = None
+
+    def invoke(self):
+        self.bus.publish(self.start_event)
+        self.handler()
+        self.bus.publish(self.end_event)
+
 class Workflow:
+    start_event: BaseEvent = WorkflowStartEvent
+
     def __init__(self, event_bus: EventBus):
         self.event_bus = event_bus
 
         self._HANDLERS = [
+            # Example:
+            # {
+            #   "handler": node_handler,
+            #   "start_event": NodeStartEvent,
+            #   "end_event": NodeEndEvent,
+            #   "trigger": OptionalTriggerEvent,
+            # }
         ]
+
+    def register_handler(self, event_sequence: WorkflowEventSequence):
+        trigger = self.start_event
+        if event_sequence.trigger:
+            trigger = event_sequence.trigger
+
+        self.event_bus.subscribe(trigger, event_sequence.handler)
 
     def register_handlers(self):
         for handler in self._HANDLERS:
-            self.event_bus.subscribe(*handler)
+            event_sequence = WorkflowEventSequence(
+                self.event_bus,
+                **handler
+            )
+            self.register_handler(event_sequence)
 
     def start(self):
-        self.event_bus.publish(WorkflowStartEvent())
-
-    def get_interface(self, name: str):
-        eps = entry_points()
-        if hasattr(eps, "select"):
-            interface_plugins = [
-                i for i in eps.select(group=ENTRY_GROUP) if isinstance(i, Interface) and i.name == name
-            ]
-        else:
-            interface_plugins = [
-                i for i in eps.get(ENTRY_GROUP, []) if isinstance(i, Interface) and i.name == name
-            ]
-        if len(interface_plugins) == 0:
-            raise click.UsageError(
-                f"The '{name}' interface plugin was not found in entry-point group '{ENTRY_GROUP}'. "
-                "Make sure the plugin is installed so entry points are registered."
-            )
-
-        interface_plugin = interface_plugins[0]
-
-        if len(interface_plugins) > 1:
-            preferred_plugins = [
-                i
-                for i in interface_plugins
-                if getattr(i, "dist", None) is not None and i.dist.name == __package__
-            ]
-            if preferred_plugins:
-                interface_plugin = preferred_plugins[0]
-            else:
-                raise click.UsageError(
-                    f"Multiple {ENTRY_GROUP} plugins named '{name}' were found; please uninstall the extra plugin(s)"
-                )
-        try:
-            return interface_plugin.load()
-        except Exception as e:
-            raise click.UsageError(
-                f"Failed to load interface plugin '{name}' from '{getattr(interface_plugin, 'value', '<unknown>')}'"
-            ) from e
-
+        pass

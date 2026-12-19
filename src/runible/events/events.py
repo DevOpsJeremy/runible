@@ -1,6 +1,10 @@
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
+class BaseEvent:
+    pass
+
+@dataclass(frozen=True)
 class WorkflowStartEvent:
     pass
 
