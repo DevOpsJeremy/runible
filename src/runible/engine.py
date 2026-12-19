@@ -45,7 +45,7 @@ class Graph(nx.DiGraph):
             raise RunibleCyclicalDependencyError
 
 @dataclass(frozen=True)
-class WorkflowEventSequence:
+class WorkflowActivity:
     bus: EventBus
     handler: Callable
     start_event: BaseEvent
@@ -73,7 +73,7 @@ class Workflow:
             # }
         ]
 
-    def register_handler(self, event_sequence: WorkflowEventSequence):
+    def register_handler(self, event_sequence: WorkflowActivity):
         trigger = self.start_event
         if event_sequence.trigger:
             trigger = event_sequence.trigger
@@ -82,7 +82,7 @@ class Workflow:
 
     def register_handlers(self):
         for handler in self._HANDLERS:
-            event_sequence = WorkflowEventSequence(
+            event_sequence = WorkflowActivity(
                 self.bus,
                 **handler
             )
