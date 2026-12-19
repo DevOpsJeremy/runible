@@ -11,7 +11,7 @@ from .errors import (
 from .run.plan import Plan
 from .events.bus import EventBus
 from .events.events import WorkflowStartEvent, WorkflowFinishEvent
-from .interface import ENTRY_GROUP
+from .interface import ENTRY_GROUP, Interface
 
 
 class Graph(nx.DiGraph):
@@ -60,11 +60,11 @@ class Workflow:
         eps = entry_points()
         if hasattr(eps, "select"):
             interface_plugins = [
-                i for i in eps.select(group=ENTRY_GROUP) if i.name == name
+                i for i in eps.select(group=ENTRY_GROUP) if isinstance(i, Interface) and i.name == name
             ]
         else:
             interface_plugins = [
-                i for i in eps.get(ENTRY_GROUP, []) if i.name == name
+                i for i in eps.get(ENTRY_GROUP, []) if isinstance(i, Interface) and i.name == name
             ]
         if len(interface_plugins) == 0:
             raise click.UsageError(
