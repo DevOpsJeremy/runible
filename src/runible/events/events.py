@@ -4,26 +4,6 @@ from dataclasses import dataclass
 class BaseEvent:
     pass
 
-@dataclass(frozen=True)
-class WorkflowStartEvent:
+class WorkflowStartEvent(BaseEvent):
     pass
 
-@dataclass(frozen=True)
-class WorkflowFinishEvent:
-    pass
-
-@dataclass(frozen=True)
-class RunStartEvent:
-    pass
-
-@dataclass(frozen=True)
-class RunFinishEvent:
-    pass
-
-@dataclass(frozen=True)
-class InterfaceStartEvent:
-    pass
-
-@dataclass(frozen=True)
-class InterfaceFinishEvent:
-    pass

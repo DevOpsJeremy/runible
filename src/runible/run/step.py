@@ -11,7 +11,6 @@ class Step:
         self,
         name: str,
         run: str,
-        plan: Plan | None = None,
         env: dict | None = None,
         vars: dict | None = None,
         tags: list | str | None = None,
@@ -23,7 +22,6 @@ class Step:
     ):
         self.name = name
         self.run = run
-        self.plan = plan
         self.vars = vars or {}
         self.env = env or {}
         self.tags = tags or []

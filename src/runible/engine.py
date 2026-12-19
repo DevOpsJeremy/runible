@@ -60,8 +60,8 @@ class WorkflowEventSequence:
 class Workflow:
     start_event: BaseEvent = WorkflowStartEvent
 
-    def __init__(self, event_bus: EventBus):
-        self.event_bus = event_bus
+    def __init__(self, bus: EventBus):
+        self.bus = bus
 
         self._HANDLERS = [
             # Example:
@@ -78,15 +78,15 @@ class Workflow:
         if event_sequence.trigger:
             trigger = event_sequence.trigger
 
-        self.event_bus.subscribe(trigger, event_sequence.handler)
+        self.bus.subscribe(trigger, event_sequence.handler)
 
     def register_handlers(self):
         for handler in self._HANDLERS:
             event_sequence = WorkflowEventSequence(
-                self.event_bus,
+                self.bus,
                 **handler
             )
             self.register_handler(event_sequence)
 
     def start(self):
-        pass
+        self.bus.publish(self.start_event)

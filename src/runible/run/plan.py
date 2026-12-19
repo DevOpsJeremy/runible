@@ -57,6 +57,6 @@ class Plan:
             step_copy["env"] = env
             step_copy["tags"] = tags
             step_copy["skip_tags"] = skip_tags
-            step_set.add(Step(name, plan=self, **step_copy))
+            step_set.add(Step(name, **step_copy))
 
         return step_set
