@@ -4,6 +4,8 @@ from blinker import signal
 
 from .engine import Step
 
+ENTRY_GROUP = "runible"
+
 
 class Interface:
     """The base Interface class which other interfaces will extend"""

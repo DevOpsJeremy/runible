@@ -11,6 +11,7 @@ from .errors import (
 from .run.plan import Plan
 from .events.bus import EventBus
 from .events.events import WorkflowStartEvent, WorkflowFinishEvent
+from .interface import ENTRY_GROUP
 
 
 class Graph(nx.DiGraph):
@@ -59,15 +60,15 @@ class Workflow:
         eps = entry_points()
         if hasattr(eps, "select"):
             interface_plugins = [
-                i for i in eps.select(group=self.entry_group) if i.name == name
+                i for i in eps.select(group=ENTRY_GROUP) if i.name == name
             ]
         else:
             interface_plugins = [
-                i for i in eps.get(self.entry_group, []) if i.name == name
+                i for i in eps.get(ENTRY_GROUP, []) if i.name == name
             ]
         if len(interface_plugins) == 0:
             raise click.UsageError(
-                f"The '{name}' interface plugin was not found in entry-point group '{self.entry_group}'. "
+                f"The '{name}' interface plugin was not found in entry-point group '{ENTRY_GROUP}'. "
                 "Make sure the plugin is installed so entry points are registered."
             )
 
@@ -83,7 +84,7 @@ class Workflow:
                 interface_plugin = preferred_plugins[0]
             else:
                 raise click.UsageError(
-                    f"Multiple {self.entry_group} plugins named '{name}' were found; please uninstall the extra plugin(s)"
+                    f"Multiple {ENTRY_GROUP} plugins named '{name}' were found; please uninstall the extra plugin(s)"
                 )
         try:
             return interface_plugin.load()
