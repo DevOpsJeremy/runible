@@ -20,19 +20,19 @@ class Interface:
     @staticmethod
     def get_interface(name: str):
         eps = entry_points()
-        print(f"entry points: {eps}")
         if hasattr(eps, "select"):
             interface_plugins = [
                 i
                 for i in eps.select(group=ENTRY_GROUP)
-                if isinstance(i, Interface) and i.name == name
+                if i.name == name
             ]
         else:
             interface_plugins = [
                 i
                 for i in eps.get(ENTRY_GROUP, [])
-                if isinstance(i, Interface) and i.name == name
+                if i.name == name
             ]
+
         if len(interface_plugins) == 0:
             raise RunibleInterfacePluginNotFoundError(name, ENTRY_GROUP)
 

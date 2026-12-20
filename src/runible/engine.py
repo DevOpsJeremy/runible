@@ -27,7 +27,8 @@ class Graph(nx.DiGraph):
 
     @classmethod
     def from_file(cls, file):
-        return cls(Plan.from_file(file))
+        plan = Plan.from_file(file)
+        return cls(plan)
 
     def build(self, plan: Plan):
         if plan is None:
@@ -67,7 +68,7 @@ class Workflow:
         self.start_event: BaseEvent = WorkflowStartEvent
         self.bus = bus
         self.plan = plan
-        self.graph = Graph(plan)
+        self.graph = Graph(self.plan)
         self.sequence: list[WorkflowActivity] = [
             # Example:
             # {
@@ -77,7 +78,7 @@ class Workflow:
             #   "trigger": OptionalTriggerEvent,
             # }
             {
-                "handler": self.on_interface,
+                "handler": self.on_interface(),
                 "start_event": InterfaceStartEvent(),
                 "end_event": InterfaceEndEvent(),
                 "trigger": WorkflowStartEvent,
