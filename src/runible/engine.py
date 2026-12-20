@@ -11,30 +11,34 @@ from .errors import (
     RunibleUnknownDependencyError,
 )
 from .events.bus import EventBus
-from .events.events import BaseEvent, WorkflowStartEvent
+from .events.events import (
+    BaseEvent,
+    InterfaceEndEvent,
+    InterfaceStartEvent,
+    WorkflowStartEvent,
+)
 from .run.plan import Plan
 
 
 class Graph(nx.DiGraph):
     def __init__(self, plan: Plan):
         super().__init__()
-        self.plan = plan
-        self.build()
+        self.build(plan)
 
     @classmethod
     def from_file(cls, file):
         return cls(Plan.from_file(file))
 
-    def build(self):
-        if self.plan is None:
+    def build(self, plan: Plan):
+        if plan is None:
             raise RunibleMissingPlanError
 
-        for step in self.plan.steps:
+        for step in plan.steps:
             self.add_node(step.name, step=step)
 
-        for step in self.plan.steps:
+        for step in plan.steps:
             for dependency in step.after:
-                dep = next((d for d in self.plan.steps if d.name == dependency), None)
+                dep = next((d for d in plan.steps if d.name == dependency), None)
                 if dep is None or dep.name not in self:
                     raise RunibleUnknownDependencyError(dependency, step)
 
@@ -58,22 +62,31 @@ class WorkflowActivity:
         self.bus.publish(self.end_event)
 
 
-WORKFLOW_SEQUENCE: list[WorkflowActivity] = [
-    # Example:
-    # {
-    #   "handler": node_handler,
-    #   "start_event": NodeStartEvent,
-    #   "end_event": NodeEndEvent,
-    #   "trigger": OptionalTriggerEvent,
-    # }
-]
-
-
 class Workflow:
-    def __init__(self, bus: EventBus):
+    def __init__(self, bus: EventBus, plan: Plan):
         self.start_event: BaseEvent = WorkflowStartEvent
         self.bus = bus
-        self.register_handlers(WORKFLOW_SEQUENCE)
+        self.plan = plan
+        self.graph = Graph(plan)
+        self.sequence: list[WorkflowActivity] = [
+            # Example:
+            # {
+            #   "handler": node_handler,
+            #   "start_event": NodeStartEvent(),
+            #   "end_event": NodeEndEvent(),
+            #   "trigger": OptionalTriggerEvent,
+            # }
+            {
+                "handler": self.on_interface,
+                "start_event": InterfaceStartEvent(),
+                "end_event": InterfaceEndEvent(),
+                "trigger": WorkflowStartEvent,
+            }
+        ]
+        self.register_handlers()
+
+    def on_interface(self):
+        return self.plan.interface.start
 
     def register_handler(self, event_sequence: WorkflowActivity):
         trigger = self.start_event
@@ -82,8 +95,8 @@ class Workflow:
 
         self.bus.subscribe(trigger, event_sequence.invoke)
 
-    def register_handlers(self, sequence: list):
-        for handler in sequence:
+    def register_handlers(self):
+        for handler in self.sequence:
             event_sequence = WorkflowActivity(self.bus, **handler)
             self.register_handler(event_sequence)
 

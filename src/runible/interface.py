@@ -10,9 +10,17 @@ ENTRY_GROUP = "runible"
 
 
 class Interface:
+    def __init__(self):
+        pass
+
+    def start(self, *args, **kwargs):
+        print("Interface start")
+        pass
+
     @staticmethod
     def get_interface(name: str):
         eps = entry_points()
+        print(f"entry points: {eps}")
         if hasattr(eps, "select"):
             interface_plugins = [
                 i

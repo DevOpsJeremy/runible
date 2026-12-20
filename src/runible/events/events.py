@@ -8,3 +8,11 @@ class BaseEvent:
 
 class WorkflowStartEvent(BaseEvent):
     pass
+
+
+class InterfaceStartEvent(BaseEvent):
+    pass
+
+
+class InterfaceEndEvent(BaseEvent):
+    pass

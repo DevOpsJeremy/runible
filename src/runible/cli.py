@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import click
 
-from .engine import Workflow
+from .engine import Graph, Workflow
 from .events.bus import EventBus
 
 
@@ -30,5 +30,6 @@ def run(file):
     """
     ctx = click.get_current_context()
     with EventBus() as bus:
-        workflow = Workflow(bus)
+        graph = Graph.from_file(file)
+        workflow = Workflow(bus, graph)
         workflow.run()

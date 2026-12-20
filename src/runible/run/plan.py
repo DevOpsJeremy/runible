@@ -4,6 +4,7 @@ from pathlib import Path
 
 from ..config import PlanConfig
 from ..errors import RunibleMissingStepsError
+from ..interface import Interface
 from ..utilities import as_list
 from .step import Step
 
@@ -26,6 +27,7 @@ class Plan:
         self.tags = tags or []
         self.skip_tags = skip_tags or []
         self.context = context
+        self.interface = Interface.get_interface(interface)
         self.steps = self.get_steps(steps)
 
     @classmethod
