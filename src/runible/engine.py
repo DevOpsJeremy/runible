@@ -68,9 +68,8 @@ WORKFLOW_SEQUENCE: list[WorkflowActivity] = [
 ]
 
 class Workflow:
-    start_event: BaseEvent = WorkflowStartEvent
-
     def __init__(self, bus: EventBus):
+        self.start_event: BaseEvent = WorkflowStartEvent
         self.bus = bus
         self.register_handlers()
 
