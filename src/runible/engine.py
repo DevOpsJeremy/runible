@@ -75,7 +75,8 @@ class Workflow:
             #   "handler": node_handler,
             #   "start_event": NodeStartEvent(),
             #   "end_event": NodeEndEvent(),
-            #   "trigger": OptionalTriggerEvent,
+            #   "trigger": TriggerEvent,  # optional
+            #   "blocking": True,  # optional
             # }
             {
                 "handler": self.on_interface(),
@@ -94,7 +95,7 @@ class Workflow:
         if event_sequence.trigger:
             trigger = event_sequence.trigger
 
-        self.bus.subscribe(trigger, event_sequence.invoke)
+        self.bus.subscribe(trigger, event_sequence.invoke, blocking=event_sequence.get('blocking', False))
 
     def register_handlers(self):
         for handler in self.sequence:
