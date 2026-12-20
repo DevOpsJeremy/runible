@@ -6,6 +6,7 @@ from typing import Any
 
 from ..errors import RunibleNotInitializedError
 
+
 class HandlerType(Enum):
     ASYNC = auto()
     SYNC = auto()

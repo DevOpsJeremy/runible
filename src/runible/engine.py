@@ -50,12 +50,13 @@ class WorkflowActivity:
     handler: Callable
     start_event: BaseEvent
     end_event: BaseEvent
-    trigger: Event | None = None
+    trigger: BaseEvent | None = None
 
     def invoke(self, *args, **kwargs):
         self.bus.publish(self.start_event)
         self.handler(*args, **kwargs)
         self.bus.publish(self.end_event)
+
 
 WORKFLOW_SEQUENCE: list[WorkflowActivity] = [
     # Example:
@@ -67,11 +68,12 @@ WORKFLOW_SEQUENCE: list[WorkflowActivity] = [
     # }
 ]
 
+
 class Workflow:
     def __init__(self, bus: EventBus):
         self.start_event: BaseEvent = WorkflowStartEvent
         self.bus = bus
-        self.register_handlers()
+        self.register_handlers(WORKFLOW_SEQUENCE)
 
     def register_handler(self, event_sequence: WorkflowActivity):
         trigger = self.start_event
@@ -80,8 +82,8 @@ class Workflow:
 
         self.bus.subscribe(trigger, event_sequence.invoke)
 
-    def register_handlers(self):
-        for handler in WORKFLOW_SEQUENCE:
+    def register_handlers(self, sequence: list):
+        for handler in sequence:
             event_sequence = WorkflowActivity(self.bus, **handler)
             self.register_handler(event_sequence)
 
