@@ -31,3 +31,4 @@ def run(file):
     ctx = click.get_current_context()
     with EventBus() as bus:
         workflow = Workflow(bus)
+        workflow.run()

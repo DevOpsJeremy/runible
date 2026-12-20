@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import Any, TYPE_CHECKING
 
 import click
 import jsonschema
@@ -39,4 +39,9 @@ class RunibleUnknownDependencyError(RunibleError):
 class RunibleCyclicalDependencyError(RunibleError):
     def __init__(self):
         msg = "Graph contains one or more dependency cycles"
+        super().__init__(msg)
+
+class RunibleNotInitializedError(RunibleError):
+    def __init__(self, object: Any):
+        msg = f"The object '{object}' may not be initialized"
         super().__init__(msg)

@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from enum import Enum, auto
 from typing import Any
 
+from ..errors import RunibleNotInitializedError
 
 class HandlerType(Enum):
     ASYNC = auto()
@@ -22,38 +23,30 @@ class EventBus:
         self.close()
         return False
 
-    def get_subscribers(self, event_type: type):
-        return self._subscribers.get(event_type)
-
-    def get_subscribers_by_handler_type(
-        self, event_type: type, handler_type: HandlerType
-    ):
-        return self.get_subscribers(event_type).get(handler_type)
-
     def subscribe(self, event_type: type, handler: Callable, blocking: bool = False):
         handler_type = HandlerType.SYNC if blocking else HandlerType.ASYNC
-        self.get_subscribers_by_handler_type(event_type, handler_type).append(handler)
+        self._subscribers[event_type][handler_type].append(handler)
+
+    @staticmethod
+    def _process_handler_finish(future):
+        if future.cancelled():
+            return
+
+        exception = future.exception()
+        if exception:
+            raise exception
 
     def publish(self, event: Any):
-        def process_handler_finish(future):
-            if future.cancelled():
-                return
-
-            exception = future.exception()
-            if exception:
-                raise exception
+        if isinstance(event, type):
+            raise RunibleNotInitializedError(event)
 
         event_type = type(event)
 
-        for handler in self.get_subscribers_by_handler_type(
-            event_type, HandlerType.ASYNC
-        ):
+        for handler in self._subscribers[event_type][HandlerType.ASYNC]:
             future = self._executor.submit(handler, event)
-            future.add_done_callback(process_handler_finish)
+            future.add_done_callback(self._process_handler_finish)
 
-        for handler in self.get_subscribers_by_handler_type(
-            event_type, HandlerType.SYNC
-        ):
+        for handler in self._subscribers[event_type][HandlerType.SYNC]:
             handler(event)
 
     def close(self):
