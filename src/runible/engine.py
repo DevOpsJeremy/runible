@@ -1,19 +1,18 @@
 from __future__ import annotations
 
-import networkx as nx
-from importlib.metadata import entry_points
+from collections.abc import Callable
 from dataclasses import dataclass
+
+import networkx as nx
 
 from .errors import (
     RunibleCyclicalDependencyError,
     RunibleMissingPlanError,
     RunibleUnknownDependencyError,
 )
-from .run.plan import Plan
 from .events.bus import EventBus
 from .events.events import BaseEvent, WorkflowStartEvent
-from .interface import ENTRY_GROUP, Interface
-from collections.abc import Callable
+from .run.plan import Plan
 
 
 class Graph(nx.DiGraph):
@@ -44,6 +43,7 @@ class Graph(nx.DiGraph):
         if not nx.is_directed_acyclic_graph(self):
             raise RunibleCyclicalDependencyError
 
+
 @dataclass(frozen=True)
 class WorkflowActivity:
     bus: EventBus
@@ -57,6 +57,7 @@ class WorkflowActivity:
         self.handler()
         self.bus.publish(self.end_event)
 
+
 WORKFLOW_SEQUENCE: list[WorkflowActivity] = [
     # Example:
     # {
@@ -66,6 +67,7 @@ WORKFLOW_SEQUENCE: list[WorkflowActivity] = [
     #   "trigger": OptionalTriggerEvent,
     # }
 ]
+
 
 class Workflow:
     start_event: BaseEvent = WorkflowStartEvent
@@ -82,10 +84,7 @@ class Workflow:
 
     def register_handlers(self):
         for handler in WORKFLOW_SEQUENCE:
-            event_sequence = WorkflowActivity(
-                self.bus,
-                **handler
-            )
+            event_sequence = WorkflowActivity(self.bus, **handler)
             self.register_handler(event_sequence)
 
     def start(self):

@@ -1,8 +1,8 @@
+from typing import TYPE_CHECKING
+
 from ansible_runner.runner import Runner
 from ansible_runner.runner_config import RunnerConfig
 from blinker import signal
-
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .engine import Step

@@ -2,18 +2,21 @@ ENTRY_GROUP = "runible"
 
 
 class Interface:
-    pass
 
     @staticmethod
     def get_interface(self, name: str):
         eps = entry_points()
         if hasattr(eps, "select"):
             interface_plugins = [
-                i for i in eps.select(group=ENTRY_GROUP) if isinstance(i, Interface) and i.name == name
+                i
+                for i in eps.select(group=ENTRY_GROUP)
+                if isinstance(i, Interface) and i.name == name
             ]
         else:
             interface_plugins = [
-                i for i in eps.get(ENTRY_GROUP, []) if isinstance(i, Interface) and i.name == name
+                i
+                for i in eps.get(ENTRY_GROUP, [])
+                if isinstance(i, Interface) and i.name == name
             ]
         if len(interface_plugins) == 0:
             raise click.UsageError(
@@ -41,4 +44,3 @@ class Interface:
             raise click.UsageError(
                 f"Failed to load interface plugin '{name}' from '{getattr(interface_plugin, 'value', '<unknown>')}'"
             ) from e
-
