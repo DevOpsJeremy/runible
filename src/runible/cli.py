@@ -3,8 +3,8 @@ from __future__ import annotations
 import click
 
 from .engine import Workflow
-from .run.plan import Plan
 from .events.bus import EventBus
+from .run.plan import Plan
 
 
 @click.group(name="runible", context_settings={"auto_envvar_prefix": "RUNIBLE"})

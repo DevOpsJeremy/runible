@@ -56,6 +56,7 @@ class WorkflowActivity:
     start_event: BaseEvent
     end_event: BaseEvent
     trigger: BaseEvent | None = None
+    blocking: bool = False
 
     def invoke(self, *args, **kwargs):
         self.bus.publish(self.start_event)
@@ -75,8 +76,8 @@ class Workflow:
             #   "handler": node_handler,
             #   "start_event": NodeStartEvent(),
             #   "end_event": NodeEndEvent(),
-            #   "trigger": TriggerEvent,  # optional
-            #   "blocking": True,  # optional
+            #   "trigger": TriggerEvent, # optional
+            #   "blocking": True,        # optional
             # }
             {
                 "handler": self.on_interface(),
@@ -95,7 +96,11 @@ class Workflow:
         if event_sequence.trigger:
             trigger = event_sequence.trigger
 
-        self.bus.subscribe(trigger, event_sequence.invoke, blocking=event_sequence.get('blocking', False))
+        self.bus.subscribe(
+            event_type=trigger,
+            handler=event_sequence.invoke,
+            blocking=event_sequence.blocking,
+        )
 
     def register_handlers(self):
         for handler in self.sequence:

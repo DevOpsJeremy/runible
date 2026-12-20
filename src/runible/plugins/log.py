@@ -1,5 +1,3 @@
-from datetime import datetime
-
 from ..interface import Interface
 
 
@@ -7,7 +5,8 @@ class LogInterface(Interface):
     """The ``log`` Runible interface logs each output
     to the console with a timestamp and the associated step.
     """
-    pass
+
+
 #
 #    def event(self, sender, **event_data):
 #        """Handle an ``event`` emitted by the running playbook.
@@ -24,7 +23,7 @@ class LogInterface(Interface):
 #        if not stdout:
 #            return
 #
-#        dt = datetime.now()  # noqa DTZ005
+#        dt = datetime.now()
 #        for line in stdout.splitlines():
 #            if line != "":
 #                print(f"{dt} : [RUNIBLE] [{sender.name}] {line}")
